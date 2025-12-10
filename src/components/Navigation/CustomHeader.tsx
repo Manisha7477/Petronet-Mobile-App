@@ -1,42 +1,39 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation, DrawerActions } from '@react-navigation/native';
+import {
+  NavigationProp,
+  DrawerActions,
+  useNavigation
+} from '@react-navigation/native';
 import { useAuth } from '@/contexts/AuthContext';
 import { COLORS } from '@/constants/config';
 
 export default function CustomHeader() {
-  const navigation = useNavigation();
+  // ✅ Allow navigation to ANY screen without TypeScript errors
+  const navigation = useNavigation<NavigationProp<any>>();
   const { user } = useAuth();
 
-  const openDrawer = () => {
-    navigation.dispatch(DrawerActions.openDrawer());
-  };
-
-  const goToNotifications = () => {
-    navigation.navigate('Notifications' as never);
-  };
-
-  const goToSettings = () => {
-    navigation.navigate('Settings' as never);
-  };
-
-  const goToProfile = () => {
-    navigation.navigate('Profile' as never);
-  };
+  const openDrawer = () => navigation.dispatch(DrawerActions.openDrawer());
 
   return (
     <View style={styles.container}>
-      {/* Left Side - Menu Icon and Logo */}
+      {/* LEFT SIDE */}
       <View style={styles.leftSection}>
         <TouchableOpacity onPress={openDrawer} style={styles.menuButton}>
           <Ionicons name="menu" size={28} color="#fff" />
         </TouchableOpacity>
-        
+
         <View style={styles.logoContainer}>
           <View style={styles.logo}>
             <Text style={styles.logoText}>P</Text>
           </View>
+
           <View>
             <Text style={styles.appName}>Petronet App</Text>
             <Text style={styles.stationName}>{user?.stationName}</Text>
@@ -44,11 +41,11 @@ export default function CustomHeader() {
         </View>
       </View>
 
-      {/* Right Side - Notifications, Settings, Avatar */}
+      {/* RIGHT SIDE ICONS */}
       <View style={styles.rightSection}>
-        {/* Notification Bell */}
-        <TouchableOpacity 
-          onPress={goToNotifications} 
+        {/* Notifications */}
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Notifications')}
           style={styles.iconButton}
         >
           <Ionicons name="notifications-outline" size={24} color="#fff" />
@@ -57,22 +54,23 @@ export default function CustomHeader() {
           </View>
         </TouchableOpacity>
 
-        {/* Settings Icon */}
-        <TouchableOpacity 
-          onPress={goToSettings} 
+        {/* Settings */}
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Settings')}
           style={styles.iconButton}
         >
           <Ionicons name="settings-outline" size={24} color="#fff" />
         </TouchableOpacity>
 
-        {/* User Avatar */}
-        <TouchableOpacity 
-          onPress={goToProfile} 
+        {/* Profile */}
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Profile')}
           style={styles.avatarButton}
         >
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>
-              {user?.firstName?.[0]}{user?.lastName?.[0]}
+              {user?.firstName?.[0]}
+              {user?.lastName?.[0]}
             </Text>
           </View>
         </TouchableOpacity>
@@ -94,7 +92,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
-    marginTop:40
+    marginTop: 40,
   },
   leftSection: {
     flexDirection: 'row',

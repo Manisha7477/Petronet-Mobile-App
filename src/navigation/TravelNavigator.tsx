@@ -17,41 +17,44 @@ export default function TravelNavigator() {
       screenOptions={({ navigation }) => ({
         headerStyle: {
           backgroundColor: '#fff',
-          borderBottomColor: '#f5f5f5',
+          borderBottomWidth: 1,
+          borderBottomColor: COLORS.border,
         },
         headerTintColor: COLORS.primary,
-        headerTitleStyle: {
-          fontWeight: 'bold',
-          color: COLORS.text,
-        },
         headerShadowVisible: true,
 
-        // ✅ THREE BUTTONS IN HEADER RIGHT
+        // 👇 Reduce space between back arrow and title
+        headerLeftContainerStyle: {
+          paddingLeft: 0,
+        },
+        headerTitleContainerStyle: {
+          paddingLeft: 0,
+          left: 0,
+        },
+
+        // 👇 Right buttons
         headerRight: () => (
-          <View style={{ flexDirection: 'row', gap: 8, marginRight: 10 }}>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('TravelList')}
-            >
-              <Text style={{ color: COLORS.primary, fontWeight: '600' }}>
-                Travel
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={() => navigation.navigate('MealAllowance')}
-            >
-              <Text style={{ color: COLORS.primary, fontWeight: '600' }}>
-                Meal
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={() => navigation.navigate('DailyAllowance')}
-            >
-              <Text style={{ color: COLORS.primary, fontWeight: '600' }}>
-                Daily
-              </Text>
-            </TouchableOpacity>
+          <View style={{ flexDirection: 'row', gap: 3, marginRight: 10 }}>
+            {[
+              { label: "Travel", route: "TravelCreate" },
+              { label: "Meal", route: "MealAllowance" },
+              { label: "Daily", route: "DailyAllowance" },
+            ].map((item) => (
+              <TouchableOpacity
+                key={item.route}
+                onPress={() => navigation.navigate(item.route)}
+                style={{
+                  backgroundColor: COLORS.primary,
+                  paddingVertical: 6,
+                  paddingHorizontal: 10,
+                  borderRadius: 6,
+                }}
+              >
+                <Text style={{ color: "#fff", fontWeight: "600", fontSize: 12 }}>
+                  {item.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
           </View>
         ),
       })}
@@ -59,32 +62,47 @@ export default function TravelNavigator() {
       <Stack.Screen
         name="TravelList"
         component={TravelListScreen}
-        options={{ title: 'Travel Expense' }}
+        options={{
+          title: 'Travel Expense',
+          headerTitleStyle: { fontWeight: 'bold', color: COLORS.text, fontSize: 24 }, // Bigger title
+        }}
       />
       <Stack.Screen
         name="TravelCreate"
         component={TravelCreateScreen}
-        options={{ title: 'Create Travel Request' }}
+        options={{ presentation: 'modal', headerShown: false }}
       />
       <Stack.Screen
         name="TravelDetail"
         component={TravelDetailScreen}
-        options={{ title: 'Travel Details' }}
+        options={{
+          title: 'Travel Details',
+          headerTitleStyle: { fontWeight: 'bold', color: COLORS.text, fontSize: 18 },
+        }}
       />
       <Stack.Screen
         name="ExpenseClaim"
         component={ExpenseClaimScreen}
-        options={{ title: 'Expense Claim' }}
+        options={{
+          title: 'Expense Claim',
+          headerTitleStyle: { fontWeight: 'bold', color: COLORS.text, fontSize: 18 },
+        }}
       />
       <Stack.Screen
         name="DailyAllowance"
         component={DailyAllowanceScreen}
-        options={{ title: 'Daily Allowance' }}
+        options={{
+          title: 'Daily Allowance',
+          headerTitleStyle: { fontWeight: 'bold', color: COLORS.text, fontSize: 18 },
+        }}
       />
       <Stack.Screen
         name="MealAllowance"
         component={MealAllowanceScreen}
-        options={{ title: 'Meal Allowance' }}
+        options={{
+          title: 'Meal Allowance',
+          headerTitleStyle: { fontWeight: 'bold', color: COLORS.text, fontSize: 18 },
+        }}
       />
     </Stack.Navigator>
   );

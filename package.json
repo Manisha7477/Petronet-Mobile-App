@@ -55,7 +55,7 @@
     "react-native-signature-canvas": "^4.7.2",
     "react-native-svg": "15.8.0",
     "react-native-toast-message": "^2.2.0",
-    "react-native-vector-icons": "^10.2.0",
+    "react-native-vector-icons": "^10.3.0",
     "yup": "^1.2.0",
     "zustand": "^4.4.2"
   },
