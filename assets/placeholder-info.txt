@@ -1,0 +1,12 @@
+PLACEHOLDER ASSETS CREATED
+
+These are temporary placeholder files to make the app run.
+Replace them with your actual branded assets later.
+
+Files created:
+- icon.png (1024x1024) - App icon
+- adaptive-icon.png (1024x1024) - Android adaptive icon  
+- splash.png (1242x2436) - Splash screen
+- logo.png (512x512) - Login screen logo
+
+All files are simple colored placeholders.

@@ -1,0 +1,32 @@
+REQUIRED ASSETS - Please add these files:
+
+1. icon.png (1024x1024)
+   - Main app icon
+   - No transparency for iOS
+   - Place in: assets/icon.png
+
+2. adaptive-icon.png (1024x1024)
+   - Android adaptive icon
+   - With transparency
+   - Place in: assets/adaptive-icon.png
+
+3. splash.png (1242x2436)
+   - App splash screen
+   - Place in: assets/splash.png
+
+4. logo.png (512x512)
+   - Login screen logo
+   - Place in: assets/logo.png
+
+5. favicon.png (48x48)
+   - Web favicon (optional)
+   - Place in: assets/favicon.png
+
+TEMPORARY WORKAROUND:
+The app will run without these files, but you'll see warnings.
+For production, you MUST add proper assets.
+
+QUICK ASSET GENERATORS:
+- https://www.appicon.co/
+- https://hotpot.ai/icon-generator
+- https://icon.kitchen/
