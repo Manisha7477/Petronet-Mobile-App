@@ -5,7 +5,7 @@ import { COLORS } from '@/constants/config';
 export default function TravelListScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>TravelListScreen................</Text>
+      <Text style={styles.text}>TravelListScreen...........++++</Text>
       <Text style={styles.subtext}>Screen implementation goes here</Text>
     </View>
   );
